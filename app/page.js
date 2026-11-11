@@ -1,15 +1,52 @@
-"use client";
+import Confete from "./confete";
 
-import { useState } from "react";
+const TABNEWS_URL = "https://www.tabnews.com.br";
 
-export default function Home() {
-  const [mensagem, setMensagem] = useState("");
+async function buscarTotalDeConteudos() {
+  try {
+    const resposta = await fetch(
+      `${TABNEWS_URL}/api/v1/contents?strategy=new&per_page=1`,
+      { cache: "no-store" },
+    );
+    if (!resposta.ok) return null;
+
+    const total = Number(resposta.headers.get("x-pagination-total-rows"));
+    return Number.isInteger(total) ? total : null;
+  } catch {
+    return null;
+  }
+}
+
+export default async function Home() {
+  const total = await buscarTotalDeConteudos();
 
   return (
-    <>
-      <h1>Clique no botão</h1>
-      <button onClick={() => setMensagem("Eu amo vocês de montão s2")}>Botão</button>
-      <p>{mensagem}</p>
-    </>
+    <main>
+      <Confete />
+      <h1>Em Construção</h1>
+      <p className="frase">
+        Estamos neste exato momento reconstruindo o TabNews, um lugar na
+        internet para quem trabalha com tecnologia e precisa consumir conteúdos
+        com valor concreto
+      </p>
+      <p className="total">
+        {total === null ? (
+          "Não foi possível carregar o total de conteúdos publicados no TabNews."
+        ) : (
+          <>
+            <strong>{total.toLocaleString("pt-BR")}</strong> conteúdos
+            publicados no TabNews
+          </>
+        )}
+      </p>
+      <a
+        className="botao"
+        href={TABNEWS_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Visitar o TabNews
+      </a>
+    </main>
   );
 }
