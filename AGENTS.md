@@ -12,3 +12,6 @@ Clone do [TabNews](https://www.tabnews.com.br), implementado seguindo o [curso.d
 - `npm run dev`: servidor de desenvolvimento
 - `npm run build`: build de produção
 - `npm start`: executa o build de produção
+- `npm run lint`: executa o ESLint (`eslint.config.mjs`)
+- `npm run format`: formata os arquivos com o Prettier
+- `npm run format:check`: verifica a formatação sem alterar arquivos
