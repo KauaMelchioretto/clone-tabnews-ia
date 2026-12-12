@@ -22,3 +22,9 @@ describe("GET /api/v1/status", () => {
     expect(banco.opened_connections).toBe(1);
   });
 });
+
+describe("GET /api/v1/status sem expect", () => {
+  test("só faz a requisição, sem conferir nada", async () => {
+    await fetch(`${urlBase}/api/v1/status`);
+  });
+});
