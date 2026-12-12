@@ -30,6 +30,9 @@ async function aguardarServidor(URL_BASE) {
 }
 
 export default async function setup({ provide }) {
+  // `next start` roda em modo produção e não lê o .env.development sozinho
+  process.loadEnvFile(".env.development");
+
   const PORTA = await obterPortaLivre();
   const URL_BASE = `http://localhost:${PORTA}`;
 
